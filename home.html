@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Tech Byte</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo {
+      height: 100px;   /* Increased size */
+      width: 100px;    /* Increased size */
+      object-fit: contain;
+    }
+    .hero {
+      background: linear-gradient(to right, var(--hero-start), var(--hero-end));
+      color: var(--header-text);
+      padding: 60px 20px;
+      text-align: center;
+      transition: background 0.3s, color 0.3s;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .card {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid #d1d8e0;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card img {
+      width: 100%;
+      border-radius: 8px;
+      transition: transform 0.3s ease;
+    }
+    .card h3 {
+      margin-top: 15px;
+    }
+    .card:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .card:hover img {
+      transform: scale(1.1);
+    }
+    nav a.active {
+      background: var(--active-bg);
+      color: var(--header-text);
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+    }
+    footer {
+      background: var(--header-bg);
+      color: var(--header-text);
+      text-align: center;
+      padding: 15px;
+      margin-top: auto;
+      transition: background 0.3s, color 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container logo-container">
+      <img src="logo.png" alt="Tech Byte Logo" class="logo">
+      <h1><span class="tech">Tech</span> <span class="byte">Byte</span></h1>
+    </div>
+    <nav>
+      <a href="Menu.html">Menu</a>
+      <a href="home.html" class="active">Home</a>
+      <a href="Blog.html">Blogs</a>
+      <a href="job.html">Jobs</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <label class="switch">
+        <input type="checkbox" id="theme-toggle">
+        <span class="slider"></span>
+      </label>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Welcome to Tech Byte</h1>
+    <p>Stay informed with the Latest in Technology & Job Updates.</p>
+  </section>
+
+  <!-- Featured Sections -->
+  <div class="container">
+    <div class="cards">
+      <div class="card">
+        <img src="microsoft chip.avif" alt="Tech">
+        <h3>Latest Tech Updates</h3>
+        <p>Microsoft introduced Majorana 1, the world’s first quantum chip powered by a new Topological Core architecture that it expects will realize quantum computers capable of solving meaningful, industrial-scale problems in years, not decades.</p>
+        <a href="https://news.microsoft.com/source/features/innovation/microsofts-majorana-1-chip-carves-new-path-for-quantum-computing/" class="read-more">Read More</a>
+      </div>
+      <div class="card">
+        <img src="quantum.webp" alt="Post 9">
+        <h3>Quantum Computing Breakthroughs</h3>
+        <p>Recent advancements in quantum computing are paving the way for solving complex problems beyond classical capabilities.</p>
+        <a href="https://www.ijsr.net/ijsrblog/Quantum-Computing-Advances-and-Future-Potential.php" class="read-more">Read More</a>
+      </div>
+      <div class="card">
+        <img src="gemini deepmind.jpg" alt="Post 32">
+        <h3>Google DeepMind’s Gemini AI Outperforms GPT-4 and PaLM 3</h3>
+        <p>Google DeepMind has unveiled its latest AI model, Gemini, which outperforms OpenAI’s GPT-4 and Google’s own PaLM 3 in various benchmarks. Gemini is designed to excel in reasoning, coding, and understanding complex instructions.</p>
+        <a href="https://deepmind.google/technologies/gemini/" class="read-more">Read More</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 The Tech Byte | Designed by Vasanthan | vasanthan6002@gmail.com</p>
+  </footer>
+
+  <script>
+    (function(){
+      const toggle = document.getElementById('theme-toggle');
+      const setTheme = theme => {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+        toggle.checked = theme === 'dark';
+      };
+      let current = localStorage.getItem('theme');
+      if(!current) current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      setTheme(current);
+      toggle.addEventListener('change', () => {
+        setTheme(toggle.checked ? 'dark' : 'light');
+      });
+    })();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Tech Byte</title>
+  <link rel = "icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Contact page custom styling */
+    .contact-section {
+      background: var(--card-bg);
+      margin: 30px auto;
+      padding: 30px;
+      max-width: 700px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .contact-section h2 {
+      margin-bottom: 15px;
+      text-align: center;
+      color: var(--text);
+    }
+    .contact-section p {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #555;
+    }
+    form {
+      display: grid;
+      gap: 15px;
+    }
+    label {
+      font-weight: bold;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      background: var(--card-bg);
+      color: var(--text);
+    }
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+    button {
+      background: var(--accent);
+      color: var(--header-text);
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: var(--accent-hover);
+    }
+    /* active link & dropdown hover support */
+    nav a.active { background: var(--active-bg); color: var(--header-text); }
+    nav ul li a:hover { background: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <h1><span class="tech">Tech</span> <span class="byte">Byte</span></h1>
+      <nav>
+        <a href="Menu.html">Menu</a>
+        <a href="home.html">Home</a>
+        <a href="Blog.html">Blog</a>
+        <a href="job.html">Jobs</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+        <label class="switch">
+            <input type="checkbox" id="theme-toggle">
+            <span class="slider"></span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <h2>Contact Us</h2>
+    <p>"We’d love to hear from you! Fill out the form below to get in touch.
+Alternatively, you can reach us directly at <a href="mailto:vasanthan6002@gmail.com">vasanthan6002@gmail.com</a>."
+</p>
+    <form>
+      <div>
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+      </div>
+      <div>
+        <label for="email">Your Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+      <div>
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+      </div>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+  <p>&copy; 2026 The Tech Byte | Designed by Vasanthan | vasanthan6002@gmail.com</p>
+</footer>
+
+<style>
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+  footer {
+    background: var(--header-bg);
+    color: var(--header-text);
+    text-align: center;
+    padding: 15px;
+    margin-top: auto;
+    transition: background 0.3s, color 0.3s;
+  }
+</style>
+
+<script>
+(function(){
+  const toggle = document.getElementById('theme-toggle');
+  const setTheme = theme => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    toggle.checked = theme === 'dark';
+  };
+  let current = localStorage.getItem('theme');
+  if(!current) current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  setTheme(current);
+  toggle.addEventListener('change', () => {
+    setTheme(toggle.checked ? 'dark' : 'light');
+  });
+})();
+</script>
+</body>
+</html>

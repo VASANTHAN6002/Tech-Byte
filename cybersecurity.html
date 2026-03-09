@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security - Tech Byte</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Open Sans", Arial, sans-serif;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      height: 60px;
+      width: 60px;
+      object-fit: contain;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.3s, color 0.3s;
+    }
+
+     header {
+    background: var(--header-bg);
+    color: var(--header-text);
+    padding: 20px 0;
+    transition: background 0.3s, color 0.3s;
+    }
+
+    contaianer{
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+    }
+
+     /* Navbar */
+    nav {
+      background: var(--header-bg);
+      padding: 15px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex; /* keeps items in a line */
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--header-text);
+      padding: 8px 15px;
+      display: inline-block;
+      transition: 0.3s;
+      border-radius: 5px;
+    }
+
+    /* Active Link */
+    nav a.active {
+      background: var(--active-bg);
+      color: var(--header-text);
+    }
+
+    nav ul li a:hover {
+      background: var(--accent);
+      transform: scale(1.15);
+      transition: transform 0.2s;
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* Dropdown */
+    nav ul li ul {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #333;
+      display: none;
+      min-width: 180px;
+      border-radius: 5px;
+      z-index: 1000;
+    }
+
+    nav ul li ul li {
+      width: 100%;
+    }
+
+    nav ul li ul li a {
+      padding: 10px 45px;
+      font-weight: normal;
+      width: 200px;
+    }
+
+    nav ul li:hover ul {
+      display: block;
+      
+    }
+
+    /* Posts Section */
+    .posts {
+      padding: 40px;
+      text-align: center;
+    }
+
+    .posts h2 {
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    article {
+      background: var(--card-bg);
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      text-align: left;
+      transition: 0.3s;
+    }
+
+    article:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    article img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    article h3 {
+      margin: 15px 0 10px;
+      color: var(--text);
+    }
+
+    article p {
+      color: #555;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .read-more {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 15px;
+    background: var(--accent);
+    color: var(--header-text);
+    border-radius: 50px;
+    text-decoration: none;
+}
+
+.read-more:hover {
+    background: var(--accent-hover);
+}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="logo-container">
+        <img src="logo.png" alt="Logo" class="logo">
+        <h1><span class="tech">Tech</span> <span class="byte">Byte</span></h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- Category Menu -->
+  <nav>
+    <ul>
+      <li><a href="Menu.html">Menu</a></li>
+      <li><a href="home.html">Home</a></li>
+      <li>
+        <a href="technology.html" class="active">Technology ▾</a>
+        <ul>
+          <li><a href="AI an MI.html">AI & Machine Learning</a></li>
+          <li><a href="cybersecurity.html" class="active">Cybersecurity</a></li>
+          <li><a href="Robotics.html">Robotics</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#">Off Campus Placement ▾</a>
+        <ul>
+          <li><a href="Data Analyst.html">Data Analyst</a></li>
+          <li><a href="developer.html">Developer</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <label class="switch">
+        <input type="checkbox" id="theme-toggle">
+        <span class="slider"></span>
+    </label>
+  </nav>
+
+  <!-- Content Section -->
+  <section class="posts">
+    <div class="container">
+      <h2>Latest in Security</h2>
+      <div class="grid">
+        <article>
+                    <img src="x.webp" alt="Post 23">
+                    <h3>X is now offering me end-to-end encrypted chat — you probably shouldn’t trust it yet.</h3>
+                    <p>The company claims the new communication feature is end-to-end encrypted, meaning messages exchanged on it can only be read by the sender and their receiver, and — in theory — no one else, including X, can access them.</p>
+                    <a href="https://techcrunch.com/2025/09/05/x-is-now-offering-me-end-to-end-encrypted-chat-you-probably-shouldnt-trust-it-yet/" class="read-more">Read More</a>
+                </article>
+            <article>
+                    <img src="gsecurity.webp" alt="Post 23">
+                    <h3>Google says hackers stole its customers’ data by breaching its Salesforce database.</h3>
+                    <p>Google Threat Intelligence Group said one of its Salesforce database systems, used to store contact information and related notes for small and medium-sized businesses, was breached by a hacking group popularly known as ShinyHunters,“The data retrieved by the threat actor was confined to basic and largely publicly available business information, such as business names and contact details,” the company said.</p>
+                    <a href="https://techcrunch.com/2025/08/06/google-says-hackers-stole-its-customers-data-in-a-breach-of-its-salesforce-database/" class="read-more">Read More</a>
+                </article>
+                <article>
+                    <img src="google deepmind bug.webp" alt="Post 23">
+                    <h3>Google says its AI-based bug hunter found 20 security vulnerabilities.</h3>
+                    <p>Google’s AI-powered bug hunter has just reported its first batch of security vulnerabilities. Heather Adkins, Google’s vice president of security, announced Monday that its LLM-based vulnerability researcher Big Sleep found and reported 20 flaws in various popular open source software.Adkins said that Big Sleep, which is developed by the company’s AI department DeepMind as well as its elite team of hackers Project Zero, reported its first-ever vulnerabilities, mostly in open source software such as audio and video library FFmpeg and image-editing suite ImageMagick.</p>
+                    <a href="https://www.news9live.com/technology/googles-deepmind-debuts-gemini-ai-model-to-compete-with-openais-gpt-4-2370930" class="read-more">Read More</a>
+                </article>
+        <article>
+                    <img src="Zero security.webp" alt="Post 3">
+                    <h3>Cybersecurity Trends to Watch in 2025</h3>
+                    <p>From AI-powered security to zero-trust architecture, these are the trends shaping the digital safety landscape.</p>
+                    <a href="https://www.sentinelone.com/cybersecurity-101/cybersecurity/cyber-security-trends/" class="read-more">Read More</a>
+                </article>
+        <article>
+                    <img src="microsoft security.avif" alt="Post 22">
+                    <h3>Cybersecurity Update</h3>
+                    <p>Microsoft announced new AI-powered security tools that can detect phishing and ransomware attacks in real time. These tools are designed to help IT companies protect sensitive data as cyber threats grow more advanced.</p>
+                    <a href="https://www.microsoft.com/en-us/security/business/security-101/what-is-ai-for-cybersecurity" class="read-more">Read More</a>
+        </article>
+        <article>
+                    <img src="security ai.jpg" alt="Post 13">
+                    <h3>AI in Cybersecurity</h3>
+                    <p>Cyber-threats are evolving—and AI is stepping up. From predictive threat detection to autonomous response systems, AI is reshaping security infrastructure.</p>
+                    <a href="https://www.veritis.com/blog/ai-in-cybersecurity-defending-against-evolving-threats/" class="read-more">Read More</a>
+        </article>
+        <article>
+            <img src="Scam.jpg" alt="Post 6">
+                    <h3>Mumbai police stops ongoing digital arrest,Cyber fraud </h3>
+                    <p>Woman loses Rs 7.8 crore in cyber fraud, Mumbai police stops ongoing digital arrest.</p>
+                    <a href="https://indianexpress.com/article/cities/mumbai/woman-loses-rs-7-8-crore-in-cyber-fraud-mumbai-police-stops-ongoing-digital-arrest-10189841/" class="read-more">Read More</a>
+        </article>
+        <article>
+            <img src="Zero security.webp" alt="Post 3">
+            <h3>Cybersecurity Trends to Watch in 2025</h3>
+            <p>From AI-powered security to zero-trust architecture, these are the trends shaping the digital safety landscape.</p>
+            <a href="https://www.sentinelone.com/cybersecurity-101/cybersecurity/cyber-security-trends/" class="read-more">Read More</a> 
+        </article>
+        <article>
+            <img src="agentic.jpg" alt="Post 14">
+            <h3>Agentic AI: Autonomous Thinking Systems</h3>
+            <p>AI is evolving beyond simple chatbots. "Agentic" AI refers to systems that can autonomously initiate and complete tasks without human intervention—going further than current generative models. This trend is projected to dominate enterprise tech in 2025.</p>
+            <a href="https://www.ibm.com/think/topics/agentic-ai" class="read-more">Read More</a> 
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 The Tech Byte | Designed by Vasanthan | vasanthan6002@gmail.com</p>
+    </div>
+  </footer>
+
+<script>
+(function(){
+  const toggle = document.getElementById('theme-toggle');
+  const setTheme = theme => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    toggle.checked = theme === 'dark';
+  };
+  let current = localStorage.getItem('theme');
+  if(!current) current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  setTheme(current);
+  toggle.addEventListener('change', () => {
+    setTheme(toggle.checked ? 'dark' : 'light');
+  });
+})();
+</script>
+</body>
+</html>

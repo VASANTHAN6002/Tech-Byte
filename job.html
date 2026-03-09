@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Byte</title>
+    <link rel = "icon" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* active link & dropdown hover support */
+    nav a.active { background: var(--active-bg); color: var(--header-text); }
+    nav ul li a:hover { background: var(--accent); }
+
+    /* JOB SECTION */
+    .section-title{
+        text-align:center;
+        margin:40px 0;
+        font-size:28px;
+        font-weight:600;
+    }
+
+    .jobs-grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+        gap:25px;
+    }
+
+    /* JOB CARD */
+    .job-card{
+        background:var(--card-bg);
+        padding:25px;
+        border-radius:12px;
+        box-shadow:0 8px 20px rgba(0,0,0,0.08);
+        transition:all 0.35s ease;
+        position:relative;
+        overflow:hidden;
+    }
+
+    /* Hover effect */
+    .job-card:hover{
+        transform:translateY(-10px);
+        box-shadow:0 15px 35px rgba(0,0,0,0.18);
+    }
+
+    /* Job Title */
+    .job-card h3{
+        margin-bottom:15px;
+        color:var(--accent);
+    }
+
+    /* Job details */
+    .job-card p{
+        margin:6px 0;
+        font-size:14px;
+    }
+
+    /* Apply button */
+    .apply-btn{
+        display:inline-block;
+        margin-top:15px;
+        padding:8px 18px;
+        background:var(--accent);
+        color:white;
+        border-radius:30px;
+        text-decoration:none;
+        font-size:14px;
+        transition:0.3s;
+    }
+
+    .apply-btn:hover{
+        background:#0e79f4;
+        background: var(--accent-hover);
+}
+    
+</style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1><span class="tech">Tech</span> <span class="byte">Byte</span></h1>
+            <nav>
+                <a href="Menu.html">Menu</a>
+                <a href="home.html">Home</a>
+                <a href="Blog.html">Blogs</a>
+                <a href="job.html" class="active">Jobs</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <label class="switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+                
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Jobs Section -->
+    <main class="container">
+        <h2 class="section-title">Tech Job Opportunities</h2>
+        
+        <div class="jobs-grid">
+            <!-- Job Card 1 -->
+            <div class="job-card">
+                <h3>Frontend Developer</h3>
+                <p><strong>Company:</strong> Apple</p>
+                <p><strong>Location:</strong> Bengaluru, Karnataka</p>
+                <p><strong>Date:</strong> Feb 8, 2026</p>
+                <p><strong>Salary:</strong> ₹45,000 - ₹60,000</p>
+                <p><strong>Experience:</strong> 2-4 years</p>
+                <p>Design and implement high-performance, pixel-perfect user interfaces for Apple’s web platforms using modern JavaScript frameworks.</p>
+                <a href="https://jobs.apple.com/en-us/details/200626860?board_id=17682" class="apply-btn">Apply Now</a>
+            </div>
+
+            <!-- Job Card 2 -->
+            <div class="job-card">
+                <h3>Java Backend Developer</h3>
+                <p><strong>Company:</strong> Prodapt.</p>
+                <p><strong>Location:</strong> Chennai, Tamil Nadu</p>
+                <p><strong>Date:</strong> Mar 1, 2026</p>
+                <p><strong>Salary:</strong> ₹50,000 - ₹60,000</p>
+                <p><strong>Experience:</strong> 3-5 years</p>
+                <p>Java Backend Developer with strong expertise in designing and developing scalable applications using Java, Spring Boot.</p>
+                <a href="https://careers.prodapt.com/jobs/18483?lang=en-us&mode=apply&iis=LinkedIn" class="apply-btn">Apply Now</a>
+            </div>
+
+            <!-- Job Card 3 -->
+            <div class="job-card">
+                <h3>Java Software Engineer</h3>
+                <p><strong>Company:</strong> Vidpro Consultancy Services.</p>
+                <p><strong>Location:</strong> Chennai, Tamil Nadu</p>
+                <p><strong>Date:</strong> Feb 12, 2026</p>
+                <p><strong>Salary:</strong> ₹95,000 - ₹130,000</p>
+                <p><strong>Experience:</strong> 4-6 years</p>
+                <p>This is a permanent role with series C funded startup in Healthcare Domain, a valued client of Vidpro Consulting.</p>
+                <a href="https://www.sourcingxpress.com/jobs/pyti0jkVAKLuRf?utm_source=linkedin&utm_medium=job_board&utm_campaign=careers_2026" class="apply-btn">Apply Now</a>
+            </div>
+
+            <!-- Job Card 4 -->
+            <div class="job-card">
+                <h3>Application Developer - Mobile Android</h3>
+                <p><strong>Company:</strong> IBM.</p>
+                <p><strong>Location:</strong> Bengaluru, Karnataka</p>
+                <p><strong>Date:</strong> Feb 25, 2026</p>
+                <p><strong>Salary:</strong> ₹45,000 - ₹65,000</p>
+                <p><strong>Experience:</strong> 2-5 years</p>
+                <p>Create delightful mobile experiences using React Native or native Android frameworks.</p>
+                <a href="https://ibmglobal.avature.net/en_US/careers/JobDetail?jobId=88361&source=SN_LinkedIn" class="apply-btn">Apply Now</a>
+            </div>
+
+            <!-- Job Card 5 -->
+            <div class="job-card">
+                <h3>DevOps Engineer</h3>
+                <p><strong>Company:</strong> IBM.</p>
+                <p><strong>Location:</strong> Bengaluru, Karnataka</p>
+                <p><strong>Date:</strong> Mar 3, 2026</p>
+                <p><strong>Salary:</strong> ₹95,000 - ₹130,000</p>
+                <p><strong>Experience:</strong> 4-6 years</p>
+                <p>Automate deployments and build CI/CD pipelines to ensure reliable releases and strong observability.</p>
+                <a href="https://ibmglobal.avature.net/en_US/careers/JobDetail?jobId=94349&source=SN_LinkedIn" class="apply-btn">Apply Now</a>
+            </div>
+
+            <!-- Job Card 6 -->
+            <div class="job-card">
+                <h3>Cyber Security Engineer</h3>
+                <p><strong>Company:</strong> Cloudflare.</p>
+                <p><strong>Location:</strong> Bengaluru, Karnataka</p>
+                <p><strong>Date:</strong> Mar 1, 2026</p>
+                <p><strong>Salary:</strong> ₹100,000 - ₹140,000</p>
+                <p><strong>Experience:</strong> 4+ years</p>
+                <p>The Identity and Access Management (IAM) team is dedicated to ensuring the secure and efficient management of user identities, access privileges, and authentication.</p>
+                <a href="https://boards.greenhouse.io/cloudflare/jobs/7483707?gh_jid=7483707&gh_src=5ylsd31" class="apply-btn">Apply Now</a>
+            </div>
+
+             <!-- Job Card 1 -->
+            <div class="job-card">
+                <h3>Junior Data Analyst</h3>
+                <p><strong>Company:</strong> eClerx.</p>
+                <p><strong>Location:</strong> Coimbatore, Tamil Nadu</p>
+                <p><strong>Date:</strong> Mar 2, 2026</p>
+                <p><strong>Salary:</strong> ₹18,000 - ₹24,000</p>
+                <p><strong>Experience:</strong> 0-2 years</p>
+                <p>Support business decisions by collecting and analyzing data. Great role for entry-level analysts!</p>
+                <a href="https://fa-ewji-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/job/81667/?utm_medium=jobboard&utm_source=linkedin" class="apply-btn">Apply Now</a>
+            </div>
+
+            <!-- Job Card 2 -->
+            <div class="job-card">
+                <h3>Business Intelligence Scientist</h3>
+                <p><strong>Company:</strong> Groww.</p>
+                <p><strong>Location:</strong> Bengaluru, Tamil Nadu</p>
+                <p><strong>Date:</strong> Feb 28, 2026</p>
+                <p><strong>Salary:</strong> ₹25,000 - ₹30,000</p>
+                <p><strong>Experience:</strong> 2-4 years</p>
+                <p>Build dashboards and translate complex data into actionable insights for stakeholders.</p>
+                <a href="https://www.groww.in/careers" class="apply-btn">Apply Now</a>
+            </div>
+
+            <!-- Job Card 3 -->
+            <div class="job-card">
+                <h3>AIML Data Scientist</h3>
+                <p><strong>Company:</strong> Cognizant.</p>
+                <p><strong>Location:</strong> Kochi, Kerala</p>
+                <p><strong>Date:</strong> Mar 7, 2026</p>
+                <p><strong>Salary:</strong> ₹25,000 - ₹30,000</p>
+                <p><strong>Experience:</strong> 3-7 years</p>
+                <p>Apply machine learning techniques to solve complex business problems and drive innovation.</p>
+                <a href="https://careers.cognizant.com/global-en/jobs/00066558573/aiml-data-scientist/" class="apply-btn">Apply Now</a>
+            </div>
+
+            <!-- Job Card 4 -->
+            <div class="job-card">
+                <h3>Data Analytics Intern</h3>
+                <p><strong>Company:</strong> Inficore Soft.</p>
+                <p><strong>Location:</strong> Remote</p>
+                <p><strong>Date:</strong> Mar 8, 2026</p>
+                <p><strong>Salary:</strong> ₹12,000 - ₹15,000</p>
+                <p><strong>Experience:</strong> Internship</p>
+                <p>Inficore Soft is looking for a motivated intern to join our data analytics team.</p>
+                <a href="https://inficoresoft.com/jobs" class="apply-btn">Apply Now</a>
+            </div>
+
+            <!-- Job Card 5 -->
+            <div class="job-card">
+                <h3>Senior Data Analyst</h3>
+                <p><strong>Company:</strong> FE fundinfo.</p>
+                <p><strong>Location:</strong> Chennai, Tamil Nadu</p>
+                <p><strong>Date:</strong> Mar 7, 2026</p>
+                <p><strong>Salary:</strong> ₹30,000 - ₹40,000</p>
+                <p><strong>Experience:</strong> 3+ years</p>
+                <p>Lead analytics initiatives, mentor junior analysts, and influence cross-functional strategy.</p>
+                <a href="https://www.foundit.in/job/senior-data-analyst-french-fe-fundinfo-chennai-44275199?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic" class="apply-btn">Apply Now</a>
+            </div>
+
+            <!-- Job Card 6 -->
+            <div class="job-card">
+                <h3>Senior Product Analyst</h3>
+                <p><strong>Company:</strong> Firstsource.</p>
+                <p><strong>Location:</strong> Chennai, Tamil Nadu</p>
+                <p><strong>Date:</strong> Mar 4, 2026</p>
+                <p><strong>Salary:</strong> ₹35,000 - ₹45,000</p>
+                <p><strong>Experience:</strong> 3-5 years</p>
+                <p>Work closely with product teams to measure feature adoption and optimize user experience.</p>
+                <a href="https://www.recruit.net/job/senior-product-analyst-jobs/A51862C26418AC2E?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic" class="apply-btn">Apply Now</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+  <p>&copy; 2026 The Tech Byte | Designed by Vasanthan | vasanthan6002@gmail.com</p>
+</footer>
+
+<style>
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+  footer {
+    background: var(--header-bg);
+    color: var(--header-text);
+    text-align: center;
+    padding: 15px;
+    margin-top: auto;
+  }
+</style>
+
+<script>
+(function(){
+  const toggle = document.getElementById('theme-toggle');
+  const setTheme = theme => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    toggle.checked = theme === 'dark';
+  };
+  let current = localStorage.getItem('theme');
+  if(!current) current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  setTheme(current);
+  toggle.addEventListener('change', () => {
+    setTheme(toggle.checked ? 'dark' : 'light');
+  });
+})();
+</script>
+</body>
+</html>

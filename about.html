@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Tech Byte</title>
+  <link rel = "icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* About Page Styling */
+    .about-section {
+      background: var(--card-bg);
+      margin: 30px auto;
+      padding: 30px;
+      max-width: 900px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .about-section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+    .about-section p {
+      margin-bottom: 20px;
+      text-align: center;
+      color: #555;
+    }
+    .mission {
+      margin: 30px 0;
+      text-align: center;
+    }
+    .team {
+      margin-top: 40px;
+    }
+    .team h3 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .team-members {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .member {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .member img {
+      width: 200px;
+      height: 230px;
+      border-radius: 50%;
+      margin-bottom: 20px;
+    }
+    .member h4 {
+      margin: 10px 0 5px;
+    }
+    .member p {
+      color: #777;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <h1><span class="tech">Tech</span> <span class="byte">Byte</span></h1>
+      <nav>
+        <a href="Menu.html">Menu</a>
+        <a href="home.html">Home</a>
+        <a href="Blog.html">Blogs</a>
+        <a href="job.html">Jobs</a>
+        <a href="about.html" class="active">About</a>
+        <a href="contact.html">Contact</a>
+        <label class="switch">
+            <input type="checkbox" id="theme-toggle">
+            <span class="slider"></span>
+        </label>
+      </nav>
+    </div>
+  <style>
+    /* nav hover for about page */
+    nav a:hover { background: var(--accent); color: var(--header-text); border-radius: 5px; transform: scale(1.15); box-shadow: 0 0 8px var(--accent); transition: transform 0.2s; }
+    /* active link & dropdown hover support */
+    nav a.active { background: var(--active-bg); color: var(--header-text); }
+    nav ul li a:hover { background: var(--accent); }
+  </style>
+  </header>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <h2>About Us</h2>
+    <p>Welcome to <strong>Tech & Job Opportunities</strong> – your go-to blog for the latest updates in technology and global news. Our goal is to provide insightful, accurate, and easy-to-understand content for readers worldwide.</p>
+    
+    <div class="mission">
+      <h3>My Mission</h3>
+      <p>To make technology and Job Updates accessible to everyone by breaking down complex topics into simple, engaging, and informative content.</p>
+    </div>
+
+    <div class="team">
+      <h3>The Founder</h3>
+      <div class="team-members">
+        <div class="member">
+          <img src="vasa.jpg" alt="Team Leader">
+          <h4>Vasanthan</h4>
+          <p>Founder & Data Analyst & Editor</p>
+        </div>
+      </div>
+
+  </section>
+
+  <footer>
+  <p>&copy; 2026 The Tech Byte | Designed by Vasanthan | vasanthan6002@gmail.com</p>
+</footer>
+
+<style>
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+  footer {
+    background: var(--header-bg);
+    color: var(--header-text);
+    text-align: center;
+    padding: 15px;
+    margin-top: auto;
+    transition: background 0.3s, color 0.3s;
+  }
+</style>
+
+<script>
+(function(){
+  const toggle = document.getElementById('theme-toggle');
+  const setTheme = theme => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    toggle.checked = theme === 'dark';
+  };
+  let current = localStorage.getItem('theme');
+  if(!current) current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  setTheme(current);
+  toggle.addEventListener('change', () => {
+    setTheme(toggle.checked ? 'dark' : 'light');
+  });
+})();
+</script>
+</body>
+</html>

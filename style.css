@@ -1,0 +1,375 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Theme variables */
+:root {
+    /* light palette – professional navy with soft blues */
+    --bg: #f4f4f8;           /* off-white */
+    --text: #333333;
+    --header-bg: #002147;    /* deep navy header */
+    --header-text: #ffffff;
+    --accent: #007bff;       /* bootstrap blue */
+    --accent-hover: #0056b3;  /* darker blue */
+    --active-bg: var(--accent);    /* use blue accent for active links */
+    --card-bg: #ffffff;
+    --card-border: #dcdcdc;
+    --hero-start: #007bff;
+    --hero-end: #0056b3;
+}
+
+[data-theme="dark"] {
+    /* dark palette – professional dark grey with blue accents */
+    --bg: #121212;
+    --text: #e0e0e0;
+    --header-bg: #1a1a1a;
+    --header-text: #e0e0e0;
+    --accent: #007bff;
+    --accent-hover: #0056b3;
+    --active-bg: var(--accent);
+    --card-bg: #1e1e1e;
+    --card-border: #333333;
+    --hero-start: #007bff;
+    --hero-end: #0056b3;
+}
+
+body {
+    font-family: "Poppins", Arial, sans-serif; /* switched to Poppins */
+    line-height: 1.6;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Container */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Header */
+header {
+    background: var(--header-bg);
+    color: var(--header-text);
+    padding: 20px 0;
+    transition: background 0.3s, color 0.3s;
+}
+
+header h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+nav {
+    text-align: center;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    position: relative;
+}
+
+/* underline animation */
+nav a::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--header-text);
+    transition: width 0.3s ease, left 0.3s ease;
+}
+nav a:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+/* Navigation Links */
+nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    padding: 8px 15px;  /* Needed for background & border radius */
+    border-radius: 5px; /* Rounded corners */
+    transition: all 0.3s ease; /* Smooth hover effect */
+}
+
+nav a:hover {
+    background: var(--accent);
+    color: var(--header-text);
+    border-radius: 5px;
+    transform: scale(1.15) translateY(-3px); /* pop & lift */
+    box-shadow: 0 0 8px var(--accent); /* highlight glow */
+    transition: transform 0.2s, background 0.3s, color 0.3s;
+}
+
+/* ensure navbar can position children in corner */
+nav {
+    position: relative;
+}
+
+/* Dropdown nav styling (global) */
+nav ul li {
+    position: relative; /* required for containing submenu */
+}
+
+nav ul li ul {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #333;
+    display: none;
+    /* make submenu at least as wide as parent link and not shrink too small */
+    min-width: 100%;
+    padding-top: 4px; /* small gap so highlight doesn't touch parent */
+    border-radius: 5px;
+    z-index: 1000;
+}
+
+nav ul li:hover > ul {
+    display: block;
+}
+
+nav ul li ul li {
+    width: 100%;
+}
+
+nav ul li ul li a {
+    display: block;
+    width: 100%;
+    padding: 10px 20px;
+    font-weight: normal;
+    color: var(--header-text);
+    text-align: left;
+}
+
+nav ul li ul li a:hover {
+    background: var(--accent);
+    color: var(--header-text);
+}
+
+/* theme toggle switch */
+.switch {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    display: inline-block;
+    width: 60px; /* wider to fit icons */
+    height: 28px;
+}
+
+/* sun/moon icons on slider track */
+.slider:after {
+    content: "☀";
+    position: absolute;
+    top: 50%;
+    left: 8px;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #ffd700;
+    transition: left 0.4s, right 0.4s, color 0.4s;
+}
+.switch input:checked + .slider:after {
+    content: "🌙";
+    /* small adjustment to center the moon inside the circular thumb */
+    right: 6px;
+    left: auto;
+    color: #ffffff;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+.switch input:checked + .slider {
+    background-color: var(--accent);
+}
+
+.switch input:checked + .slider:before {
+    transform: translateX(32px);
+}
+
+/* Normal nav link (duplicate removal patch) */
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: bold;
+  padding: 8px 15px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect (uses variables) */
+/* duplicate block removed; handled above */
+
+/* ✅ Active (current page button) */
+nav a.active {
+    background: var(--active-bg);
+    color: var(--header-text);
+    border-radius: 5px; /* match default links */
+    transform: none; /* prevent hover transform on already active link */
+}
+
+/* ensure active state inside dropdown also fills box */
+nav ul li ul li a.active {
+    background: var(--active-bg);
+    color: var(--header-text);
+}
+    nav ul li a:hover { background: var(--accent); transform: scale(1.15); box-shadow: 0 0 8px var(--accent);
+     }
+
+
+/* Featured */
+.featured {
+    background: var(--card-bg);
+    margin: 20px 0;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.featured img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.featured h2 {
+    margin-top: 15px;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 15px;
+    background: var(--accent);
+    color: var(--header-text);
+    border-radius: 50px;
+    text-decoration: none;
+}
+
+.read-more:hover {
+    background: var(--accent-hover);
+}
+
+/* Posts Grid */
+.posts h2 {
+    margin-bottom: 15px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+article, .card {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* blog card base styling */
+.card, article {
+    background: var(--card-bg);
+    padding: 15px;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;           /* indicate interactivity */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card img, article img {
+    width: 100%;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+/* subtle lift & scale on hover, with image zoom */
+.card:hover, article:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.card:hover img, article:hover img {
+    transform: scale(1.1);
+}
+
+/* add hover animation to read-more buttons */
+.read-more {
+    transition: transform 0.3s;
+}
+.read-more:hover {
+    transform: scale(1.1);
+}
+
+article h3 {
+    margin: 10px 0;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 15px 0;
+    background: var(--header-bg);
+    color: var(--header-text);
+    margin-top: 20px;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* header styling with colored 'Byte' */
+header h1 .byte {
+    color: var(--accent);
+}
+header h1 .tech {
+    color: var(--header-text);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    nav a {
+        display: block;
+        margin: 10px 0;
+    }
+}

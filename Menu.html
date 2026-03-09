@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu - Tech Byte</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Open Sans", Arial, sans-serif;
+    }
+
+    .logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  height: 60px;   /* Logo size */
+  width: 60px;    /* Logo size */
+  object-fit: contain;
+}
+
+
+    header {
+    background: var(--header-bg);
+    color: var(--header-text);
+    padding: 20px 0;
+    transition: background 0.3s, color 0.3s;
+    }
+
+    contaianer{
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+     h1 {
+      text-align: center;
+      font-size: 2rem;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Navbar */
+    nav {
+      background: var(--header-bg);
+      padding: 15px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex; /* keeps items in a line */
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--header-text);
+      padding: 8px 15px;
+      display: inline-block;
+      transition: 0.3s;
+      border-radius: 5px;
+    }
+
+    /* Active Link */
+    nav a.active {
+      background: var(--active-bg);
+      color: var(--header-text);
+    }
+
+    nav ul li a:hover {
+      background: var(--accent);
+      transform: scale(1.15);
+      transition: transform 0.2s;
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* Dropdown */
+    nav ul li ul {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #333;
+      display: none;
+      min-width: 180px;
+      border-radius: 5px;
+      z-index: 1000;
+    }
+
+    nav ul li ul li {
+      width: 100%;
+    }
+
+    nav ul li ul li a {
+      padding: 10px 45px;
+      font-weight: normal;
+      width: 200px;
+    }
+
+    nav ul li:hover ul {
+      display: block;
+      
+    }
+
+    /* Posts Section */
+    .posts {
+      padding: 40px;
+      text-align: center;
+    }
+
+    .posts h2 {
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    article {
+      background: var(--card-bg);
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      text-align: left;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    article:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    article img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    article h3 {
+      margin: 15px 0 10px;
+      color: var(--text);
+    }
+
+    article p {
+      color: #555;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .read-more {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 15px;
+      background: var(--accent);
+      color: var(--header-text);
+      border-radius: 50px;
+      text-decoration: none;
+    }
+
+    .read-more:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--header-bg);
+      color: var(--header-text);
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+      transition: background 0.3s, color 0.3s;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+  <div class="container logo-container">
+    <img src="logo.png" alt="Tech Byte Logo" class="logo" width="50" height="50">
+    <h1><span class="tech">Tech</span> <span class="byte">Byte</span></h1>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="Menu.html" class="active">Menu</a></li>
+    <li><a href="home.html">Home</a></li>
+    <li><a href="technology.html">Technology ▾</a>
+      <ul>
+        <li><a href="AI an MI.html">AI & Machine Learning</a></li>
+        <li><a href="cybersecurity.html">Cybersecurity</a></li>
+        <li><a href="Robotics.html">Robotics</a></li>
+      </ul>
+    </li>
+    <li><a href="#">Off Campus Placement ▾</a>
+      <ul>
+        <li><a href="Data Analyst.html">Data Analyst</a></li>
+        <li><a href="Developer.html">Developer</a></li>
+      </ul>
+    </li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <label class="switch">
+    <input type="checkbox" id="theme-toggle">
+    <span class="slider"></span>
+  </label>
+</nav>
+
+
+
+  <!-- Content Section -->
+  <section class="posts">
+    <div class="container">
+      <h2>Latest in Technology</h2>
+      <div class="grid">
+        <article>
+          <img src="microsoft chip.avif" alt="Tech">
+                <h3>Microsoft Majorana 1</h3>
+                <p>Microsoft introduced Majorana 1, the world’s first quantum chip powered by a new Topological Core architecture that it expects will realize quantum computers capable of solving meaningful, industrial-scale problems in years, not decades.</p>
+          <a href="https://news.microsoft.com/source/features/innovation/microsofts-majorana-1-chip-carves-new-path-for-quantum-computing/" class="read-more">Read More</a>
+        </article>
+        <article>
+                    <img src="nvidia.webp" alt="Post 29">
+                    <h3>A backlog at the Commerce Department is reportedly stalling Nvidia’s H20 chip licenses</h3>
+                    <p>Earlier in July, U.S. Secretary of Commerce Howard Lutnick gave chipmakers like Nvidia the green light to start selling certain AI chips in China again, but his department is said to be holding things up.According to reporting from Reuters, Nvidia has yet to receive a license to sell its H20 AI chips.</p>
+                    <a href="https://endroid.com/2025/nvidias-h20-ai-chip-licenses-delayed-by-u-s-commerce-department-backlog/" class="read-more">Read More</a>
+                </article>
+                <article>
+                    <img src="quantum.webp" alt="Post 9">
+                    <h3>Quantum Computing Breakthroughs</h3>
+                    <p>Recent advancements in quantum computing are paving the way for solving complex problems beyond classical capabilities.</p>
+                    <a href="https://www.ijsr.net/ijsrblog/Quantum-Computing-Advances-and-Future-Potential.php" class="read-more">Read More</a>
+                </article>
+                <article>
+                    <img src="space nasa.jpg" alt="Post 21">
+                    <h3>Space Exploration Milestones</h3>
+                    <p>Recent missions and discoveries are expanding our understanding of the universe.</p>
+                    <a href="https://www.britannica.com/science/space-exploration/Major-milestones" class="read-more">Read More</a>
+                </article>
+                <article>   
+                    <img src="Scam.jpg" alt="Post 6">
+                    <h3>Mumbai police stops ongoing digital arrest,Cyber fraud </h3>
+                    <p>Woman loses Rs 7.8 crore in cyber fraud, Mumbai police stops ongoing digital arrest.</p>
+                    <a href="https://indianexpress.com/article/cities/mumbai/woman-loses-rs-7-8-crore-in-cyber-fraud-mumbai-police-stops-ongoing-digital-arrest-10189841/" class="read-more">Read More</a>
+                </article>
+                <article>
+                    <img src="chatgpt.png" alt="Post 18">
+                    <h3>OpenAI’s Learning Accelerator: Half a Million ChatGPT Licenses for India</h3>
+                    <p>OpenAI unveiled its Learning Accelerator program in India, distributing 500,000 ChatGPT licenses to students and educators across schools, colleges, and research institutions. The initiative includes training modules for responsible AI use and partners with prestigious institutions such as IIT Madras.</p>
+                    <a href="https://timesofindia.indiatimes.com/technology/tech-news/openai-announces-learning-accelerator-program-in-india-5-lakh-chatgpt-licences-for-indian-students-and-educators/articleshow/123542877.cms#:~:text=OpenAI%20is%20launching%20its%20Learning,modules%20and%20partnerships%20with%20institutions." class="read-more">Read More</a>
+                </article>
+                <article>
+                    <img src="black chain.jpg" alt="Post 12">
+                    <h3>Blockchain Technology in Finance</h3>
+                    <p>Blockchain is revolutionizing the financial sector with enhanced security, transparency, and efficiency.</p>
+                    <a href="https://www.psbloansin59minutes.com/knowledge-hub/blockchain-banking-revolution-india" class="read-more">Read More</a>
+                </article>
+        <article>
+          <img src="cyberimg.webp" alt="Cybersecurity">
+          <h3>Cybersecurity Challenges Ahead</h3>
+          <p>With increased digitalization, cyberattacks are becoming more advanced and frequent.</p>
+          <a href="https://www.techtarget.com/searchsecurity/tip/Cybersecurity-challenges-and-how-to-address-them" class="read-more">Read More</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+  <p>&copy; 2026 The Tech Byte | Designed by Vasanthan | vasanthan6002@gmail.com</p>
+</footer>
+
+<style>
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+  footer {
+    background: var(--header-bg);
+    color: var(--header-text);
+    text-align: center;
+    padding: 15px;
+    margin-top: auto;
+  }
+</style>
+
+<script>
+(function(){
+  const toggle = document.getElementById('theme-toggle');
+  const setTheme = theme => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    toggle.checked = theme === 'dark';
+  };
+  let current = localStorage.getItem('theme');
+  if(!current) current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  setTheme(current);
+  toggle.addEventListener('change', () => {
+    setTheme(toggle.checked ? 'dark' : 'light');
+  });
+})();
+</script>
+</body>
+</html>
